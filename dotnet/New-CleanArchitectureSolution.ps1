@@ -47,7 +47,7 @@ try {
     Invoke-DotNet @('new', 'classlib', '-o', $application)
     Invoke-DotNet @('new', 'classlib', '-o', $infrastructure)
     Invoke-DotNet @('new', 'webapi', '--use-controllers', '-o', $api)
-    Invoke-DotNet @('new', 'xunit', '-o', $tests)
+    Invoke-DotNet @('new', 'xunit3', '-f', 'net10.0', '-o', $tests)
 
     # Add the projects to the solution
     Invoke-DotNet @('sln', "$Name.slnx", 'add', $domain, $application, $infrastructure, $api, $tests)
